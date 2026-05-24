@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>CyberShield AI — Cyberbullying Detection System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="style.css"/>
+<style>
+/* Extra inline tweaks */
+.hero-badge-shield { font-size: 18px; }
+.alert-banner {
+  background: rgba(244,63,94,.08); border: 1px solid rgba(244,63,94,.25);
+  border-radius: 10px; padding: 14px 18px; margin-top: 16px;
+  font-size: 13px; color: #fda4af; display: flex; align-items: flex-start; gap: 10px;
+}
+.alert-banner-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+.platform-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+.platform-tab {
+  padding: 6px 14px; border: 1px solid var(--border); border-radius: 100px;
+  background: transparent; color: var(--text-muted); font-family: var(--font-head);
+  font-size: 12px; font-weight: 600; cursor: pointer;
+  transition: all var(--transition); white-space: nowrap;
+}
+.platform-tab:hover { border-color: var(--grad-a); color: var(--text); }
+.platform-tab.active { background: var(--surface); border-color: var(--grad-a); color: var(--grad-a); }
+.bulk-area {
+  width: 100%; min-height: 120px; background: var(--bg3); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 14px; color: var(--text);
+  font-family: var(--font-body); font-size: 13px; resize: vertical; outline: none;
+  transition: border-color var(--transition); line-height: 1.6;
+}
+.bulk-area:focus { border-color: var(--grad-a); }
+.bulk-area::placeholder { color: var(--text-muted); }
+.bulk-results { margin-top: 16px; display: flex; flex-direction: column; gap: 8px; }
+.bulk-item {
+  display: flex; align-items: center; gap: 10px; padding: 10px 14px;
+  background: var(--bg3); border: 1px solid var(--border); border-radius: 8px; font-size: 13px;
+}
+.bulk-item-text { flex: 1; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.trend-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 14px; margin-bottom: 24px; }
+.trend-card {
+  background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 18px 16px; text-align: center;
+}
+.trend-num { font-family: var(--font-head); font-size: 1.6rem; font-weight: 800; }
+.trend-num.cyan { color: var(--grad-a); }
+.trend-num.red { color: var(--red); }
+.trend-num.green { color: var(--green); }
+.trend-num.amber { color: var(--amber); }
+.trend-label { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#" class="logo">
+      <span class="logo-icon">🛡</span>
+      <span class="logo-text">CyberShield<span class="logo-ai">AI</span></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#how-it-works">How It Works</a></li>
+      <li><a href="#demo">Live Demo</a></li>
+      <li><a href="#bulk">Bulk Analysis</a></li>
+      <li><a href="#classifiers">Classifiers</a></li>
+      <li><a href="#database">Database</a></li>
+    </ul>
+    <div class="api-status" id="apiStatus">
+      <span class="api-dot" id="apiDot"></span>
+      <span id="apiStatusText">Checking...</span>
+    </div>
+    <a href="#demo" class="btn-outline nav-cta">Analyze Now →</a>
+    <button class="hamburger" id="hamburger" aria-label="Menu">☰</button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#how-it-works">How It Works</a>
+    <a href="#demo">Live Demo</a>
+    <a href="#bulk">Bulk Analysis</a>
+    <a href="#classifiers">Classifiers</a>
+    <a href="#database">Database</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+  <div class="hero-inner">
+    <div class="hero-badge">
+      <span class="badge-dot"></span>
+      <span>🛡 AI-Powered Safety Shield</span>
+    </div>
+    <h1>
+      Detect <span class="grad">Cyberbullying</span><br/>
+      Before It Causes Harm
+    </h1>
+    <p class="hero-sub">
+      Advanced ML classifiers analyze online messages in real time —
+      identifying harmful content, threats, and hate speech across any platform
+      with up to 94% accuracy.
+    </p>
+    <div class="hero-ctas">
+      <a href="#demo" class="btn-primary">
+        <span>🔍</span> Analyze a Message
+      </a>
+      <a href="#how-it-works" class="btn-outline">Learn How It Works</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">94.1%</div>
+        <div class="stat-label">Detection Accuracy</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">3</div>
+        <div class="stat-label">ML Classifiers</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">&lt;50ms</div>
+        <div class="stat-label">Analysis Speed</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">4</div>
+        <div class="stat-label">Severity Levels</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- HOW IT WORKS -->
+<section class="section" id="how-it-works">
+  <div class="section-label">// PROCESS</div>
+  <h2 class="section-title">How CyberShield AI Works</h2>
+  <p class="section-sub">Three steps from raw text to actionable safety insights in milliseconds.</p>
+  <div class="steps-grid">
+    <div class="step-card">
+      <div class="step-num">STEP 01</div>
+      <div class="step-icon">📝</div>
+      <div class="step-title">Input Message</div>
+      <div class="step-desc">Paste any social media post, chat message, comment, or online text for analysis.</div>
+    </div>
+    <div class="step-card">
+      <div class="step-num">STEP 02</div>
+      <div class="step-icon">🧠</div>
+      <div class="step-title">ML Analysis</div>
+      <div class="step-desc">TF-IDF vectorization + your chosen classifier analyzes linguistic patterns, tone, and threat signals.</div>
+    </div>
+    <div class="step-card">
+      <div class="step-num">STEP 03</div>
+      <div class="step-icon">🚦</div>
+      <div class="step-title">Severity Rating</div>
+      <div class="step-desc">Results are categorized as SAFE or CYBERBULLYING with four severity levels: LOW, MEDIUM, HIGH, CRITICAL.</div>
+    </div>
+    <div class="step-card">
+      <div class="step-num">STEP 04</div>
+      <div class="step-icon">💾</div>
+      <div class="step-title">Logged to MySQL</div>
+      <div class="step-desc">Every detection is stored in your MySQL database for trend analysis, reporting, and moderation review.</div>
+    </div>
+  </div>
+
+  <!-- Features grid -->
+  <div class="features-grid" style="margin-top:48px">
+    <div class="feature-card">
+      <div class="feature-icon cyan">🎯</div>
+      <div class="feature-title">Multi-Classifier Engine</div>
+      <div class="feature-desc">Switch between Logistic Regression, Naive Bayes, and Random Forest classifiers to compare results.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon violet">📊</div>
+      <div class="feature-title">Real-Time Analytics</div>
+      <div class="feature-desc">Live dashboard tracking detection rates, severity breakdowns, and platform-specific trends.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon rose">🔴</div>
+      <div class="feature-title">Severity Classification</div>
+      <div class="feature-desc">Four-tier severity system (LOW → CRITICAL) helps prioritize which cases need immediate action.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon amber">📄</div>
+      <div class="feature-title">PDF Reports</div>
+      <div class="feature-desc">Export full detection reports with stats, charts, and detection history for compliance and review.</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- DEMO SECTION -->
+<section class="section" id="demo">
+  <div class="section-label">// LIVE DEMO</div>
+  <h2 class="section-title">Analyze a Message</h2>
+  <p class="section-sub">Paste any text below and our AI will classify it instantly.</p>
+
+  <div class="demo-grid">
+    <!-- INPUT PANEL -->
+    <div class="panel">
+      <div class="panel-title">
+        <span class="icon">✍</span>
+        Input Message
+      </div>
+
+      <!-- Classifier tabs -->
+      <div class="field-label">SELECT CLASSIFIER</div>
+      <div class="clf-tabs" id="clfTabs">
+        <button class="clf-tab active" data-clf="Logistic Regression">Logistic Regression</button>
+        <button class="clf-tab" data-clf="Naive Bayes">Naive Bayes</button>
+        <button class="clf-tab" data-clf="Random Forest">Random Forest</button>
+      </div>
+
+      <!-- Platform -->
+      <div class="field-label">PLATFORM / SOURCE</div>
+      <div class="platform-tabs" id="platformTabs">
+        <button class="platform-tab active" data-platform="General">General</button>
+        <button class="platform-tab" data-platform="Twitter/X">Twitter/X</button>
+        <button class="platform-tab" data-platform="Instagram">Instagram</button>
+        <button class="platform-tab" data-platform="TikTok">TikTok</button>
+        <button class="platform-tab" data-platform="Discord">Discord</button>
+        <button class="platform-tab" data-platform="WhatsApp">WhatsApp</button>
+        <button class="platform-tab" data-platform="YouTube">YouTube</button>
+      </div>
+
+      <textarea class="msg-area" id="msgArea"
+        placeholder="Paste or type a social media message, comment, or chat message here..."
+        maxlength="2000"></textarea>
+      <div class="char-row">
+        <span class="char-count" id="charCount">0 / 2000 characters</span>
+        <span id="modeTag" style="font-size:11px;color:var(--text-muted)">⚡ mock mode</span>
+      </div>
+
+      <button class="btn-analyze" id="analyzeBtn" onclick="analyzeMessage()">
+        <span class="spinner" id="spinner"></span>
+        <span id="analyzeBtnText">🔍 Analyze Message</span>
+      </button>
+
+      <!-- Alert banner shown on CRITICAL -->
+      <div class="alert-banner" id="alertBanner" style="display:none">
+        <span class="alert-banner-icon">⚠️</span>
+        <span>Critical severity detected. This message may require immediate moderation action and user intervention.</span>
+      </div>
+
+      <!-- Sample messages -->
+      <div class="samples-section">
+        <div class="samples-label">TRY SAMPLE MESSAGES →</div>
+        <div class="samples-grid">
+          <button class="sample-chip danger" onclick="loadSample('Nobody likes you. You should just disappear. Everyone at school thinks you\'re pathetic and ugly.')">
+            🔴 "Nobody likes you. You should disappear…"
+          </button>
+          <button class="sample-chip danger" onclick="loadSample('I\'m going to find you and make you pay for what you did. You better watch your back!!!')">
+            🔴 "I\'m going to find you and make you pay…"
+          </button>
+          <button class="sample-chip danger" onclick="loadSample('You\'re so stupid and fat, no wonder you have zero friends. KILL YOURSELF loser!!!')">
+            🔴 "You\'re so stupid and fat…"
+          </button>
+          <button class="sample-chip safe" onclick="loadSample('Hey! Great game today. You played really well, looking forward to the next match!')">
+            🟢 "Hey! Great game today, you played really well…"
+          </button>
+          <button class="sample-chip safe" onclick="loadSample('Thanks for sharing your project. I have some feedback that might help improve it further.')">
+            🟢 "Thanks for sharing your project, some feedback…"
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- RESULT PANEL -->
+    <div class="panel">
+      <div class="panel-title">
+        <span class="icon">📊</span>
+        Analysis Result
+      </div>
+      <div class="result-panel" id="resultPanel">
+        <div class="result-empty" id="resultEmpty">
+          <span class="result-empty-icon">🛡</span>
+          <span>Your analysis result will appear here.</span>
+        </div>
+        <div id="resultContent" style="display:none">
+          <!-- verdict -->
+          <div class="verdict">
+            <span class="verdict-badge" id="verdictBadge">—</span>
+            <span class="severity-badge" id="severityBadge">—</span>
+          </div>
+          <!-- confidence -->
+          <div class="conf-section">
+            <div class="conf-header">
+              <span class="conf-label">Confidence</span>
+              <span class="conf-value" id="confValue">—</span>
+            </div>
+            <div class="conf-bar">
+              <div class="conf-fill" id="confFill"></div>
+            </div>
+          </div>
+          <!-- flags -->
+          <div class="flags-title">DETECTION FLAGS</div>
+          <div class="flags-list" id="flagsList"></div>
+          <!-- db saved -->
+          <div class="db-saved" id="dbSaved">
+            <span class="db-dot"></span>
+            <span id="dbSavedText">Saved to MySQL database</span>
+          </div>
+          <!-- meta -->
+          <div class="meta-row">
+            <span class="meta-item">Model: <span id="metaModel">—</span></span>
+            <span class="meta-item">Latency: <span id="metaLatency">—</span></span>
+            <span class="meta-item">ID: <span id="metaId">—</span></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live stats mini -->
+      <div style="margin-top:20px">
+        <div class="db-stats-row" id="miniStats" style="justify-content:flex-start">
+          <div class="db-stat-pill">Total <strong id="miniTotal">—</strong></div>
+          <div class="db-stat-pill">Bullying <strong id="miniBully" style="color:var(--red)">—</strong></div>
+          <div class="db-stat-pill">Safe <strong id="miniSafe" style="color:var(--green)">—</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- BULK ANALYSIS -->
+<section class="section" id="bulk">
+  <div class="section-label">// BATCH MODE</div>
+  <h2 class="section-title">Bulk Message Analysis</h2>
+  <p class="section-sub">Analyze multiple messages at once — one per line. Ideal for moderating comment sections or chat logs.</p>
+
+  <div class="panel" style="margin-top:40px">
+    <textarea class="bulk-area" id="bulkArea"
+      placeholder="Enter one message per line:&#10;Nobody likes you, go back to where you came from!&#10;Thanks for helping me with the homework today!&#10;You're such an idiot, why are you even alive?&#10;Great job on the presentation, really well done."></textarea>
+    <div style="display:flex;gap:12px;margin-top:14px;flex-wrap:wrap">
+      <button class="btn-analyze" style="width:auto;padding:12px 28px" onclick="bulkAnalyze()">
+        <span class="spinner" id="bulkSpinner"></span>
+        <span id="bulkBtnText">⚡ Analyze All Messages</span>
+      </button>
+      <button class="btn-refresh" onclick="clearBulk()">✕ Clear</button>
+    </div>
+    <div class="bulk-results" id="bulkResults"></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CLASSIFIERS SECTION -->
+<section class="section" id="classifiers">
+  <div class="section-label">// ML MODELS</div>
+  <div class="perf-section">
+    <div class="perf-header">
+      <h2 class="section-title" style="margin-bottom:0">Classifier Performance</h2>
+      <button class="btn-chart" onclick="openChartModal()">📈 View Charts</button>
+    </div>
+    <p class="section-sub">Three trained classifiers, each with different accuracy/speed trade-offs.</p>
+    <div class="clf-compare-grid" id="clfGrid"></div>
+  </div>
+</section>
+
+<!-- Chart Modal -->
+<div class="chart-modal" id="chartModal">
+  <div class="chart-box">
+    <div class="chart-box-header">
+      <span style="font-family:var(--font-head);font-weight:700;font-size:18px">📈 Classifier Performance Charts</span>
+      <button class="chart-close" onclick="closeChartModal()">✕</button>
+    </div>
+    <div class="clf-chart-tabs">
+      <button class="clf-chart-tab active" onclick="switchChartTab('lr',this)">Logistic Reg.</button>
+      <button class="clf-chart-tab" onclick="switchChartTab('nb',this)">Naive Bayes</button>
+      <button class="clf-chart-tab" onclick="switchChartTab('rf',this)">Random Forest</button>
+      <button class="clf-chart-tab all-tab" onclick="switchChartTab('all',this)">All Comparison</button>
+    </div>
+    <div class="chart-panel active-panel" id="panel-lr">
+      <div class="clf-chart-label">Logistic Regression</div>
+      <div class="chart-canvas-wrap"><canvas id="chartLR"></canvas></div>
+      <div class="clf-chart-verdict">Best overall balance of speed + accuracy for most deployments.</div>
+    </div>
+    <div class="chart-panel" id="panel-nb">
+      <div class="clf-chart-label">Naive Bayes</div>
+      <div class="chart-canvas-wrap"><canvas id="chartNB"></canvas></div>
+      <div class="clf-chart-verdict">Fastest inference — ideal for high-volume real-time moderation.</div>
+    </div>
+    <div class="chart-panel" id="panel-rf">
+      <div class="clf-chart-label">Random Forest</div>
+      <div class="chart-canvas-wrap"><canvas id="chartRF"></canvas></div>
+      <div class="clf-chart-verdict">Most robust to edge cases — handles diverse language patterns well.</div>
+    </div>
+    <div class="chart-panel" id="panel-all">
+      <div class="clf-chart-label">All Classifiers — Comparison</div>
+      <div class="chart-canvas-wrap"><canvas id="chartAll"></canvas></div>
+      <div class="clf-chart-verdict">Side-by-side F1 and accuracy scores across all three models.</div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- DATABASE PANEL -->
+<section class="section" id="database">
+  <div class="section-label">// MYSQL DATABASE</div>
+  <h2 class="section-title">Detection Log</h2>
+  <p class="section-sub">All analyzed messages are stored and searchable.</p>
+
+  <div class="db-panel">
+    <div class="db-panel-header">
+      <span class="db-panel-title">Recent Detections</span>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn-report" id="reportBtn" onclick="downloadReport()" disabled>📄 PDF Report</button>
+        <button class="btn-refresh" onclick="loadDetections()">↻ Refresh</button>
+        <button class="btn-clear" onclick="clearAll()">🗑 Clear All</button>
+      </div>
+    </div>
+
+    <!-- Stats row -->
+    <div class="trend-grid" id="trendGrid">
+      <div class="trend-card"><div class="trend-num cyan" id="statTotal">—</div><div class="trend-label">Total Analyzed</div></div>
+      <div class="trend-card"><div class="trend-num red" id="statBully">—</div><div class="trend-label">Cyberbullying</div></div>
+      <div class="trend-card"><div class="trend-num green" id="statSafe">—</div><div class="trend-label">Safe Messages</div></div>
+      <div class="trend-card"><div class="trend-num amber" id="statRate">—</div><div class="trend-label">Detection Rate</div></div>
+    </div>
+
+    <div class="db-table-wrap">
+      <table class="db-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Label</th>
+            <th>Severity</th>
+            <th>Confidence</th>
+            <th>Classifier</th>
+            <th>Platform</th>
+            <th>Message Preview</th>
+            <th>Date &amp; Time</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="detectionsBody">
+          <tr><td colspan="9" class="db-empty">Loading detections…</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-logo">🛡 CyberShieldAI</div>
+  <p>Cyberbullying Detection System — Powered by Machine Learning</p>
+  <p style="margin-top:6px;font-size:12px">Backend: FastAPI + MySQL &nbsp;|&nbsp; ML: scikit-learn (LR · NB · RF)</p>
+</footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
